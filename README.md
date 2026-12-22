@@ -9,9 +9,10 @@ You type in a window with menus, see formatted replies, drag files onto it, and
 Claude can look at and work with the files on the old computer. It talks to a
 small bridge server on a modern Linux machine, which runs Claude Code.
 
-*Claude98 es un cliente gráfico de Claude Code para Windows 95/98. Descarga,
-instalación y guía de montaje en español:
-[srv.gundias.es/descargas/claude98](http://srv.gundias.es/descargas/claude98/).*
+*Claude98 es un cliente gráfico de Claude Code para Windows 95/98. Descarga y
+guía de montaje [en español](http://srv.gundias.es/descargas/claude98/?l=es).
+Claude98 est un client graphique de Claude Code pour Windows 95/98. Téléchargement
+et guide d'installation [en français](http://srv.gundias.es/descargas/claude98/?l=fr).*
 
 ## Features
 
@@ -27,8 +28,10 @@ instalación y guía de montaje en español:
 
 The installer, the source code and a step-by-step guide to setting up the
 server are on the
-[download page](http://srv.gundias.es/descargas/claude98/). The page is in
-Spanish; Claude98 itself has its menus in Spanish, English and French.
+[download page](http://srv.gundias.es/descargas/claude98/?l=en), in English,
+[Spanish](http://srv.gundias.es/descargas/claude98/?l=es) and
+[French](http://srv.gundias.es/descargas/claude98/?l=fr). The page is plain
+HTML, so it also opens in the browsers of Windows 95 and 98.
 
 ## How it works
 

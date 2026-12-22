@@ -4,9 +4,14 @@ A native Windows 95/98 GUI client for the ClaudeWin9x server in this repository.
 It is derived from the original `client/` by Ryan Deering and works with the
 unmodified server in `server/`.
 
+The download page and the guide to setting up the server are at
+[srv.gundias.es](http://srv.gundias.es/descargas/claude98/?l=en), in English,
+[Spanish](http://srv.gundias.es/descargas/claude98/?l=es) and
+[French](http://srv.gundias.es/descargas/claude98/?l=fr).
+
 *Claude98 es un cliente gráfico para Windows 95/98. Documentación en español:
 [LEEME-FUENTE.TXT](LEEME-FUENTE.TXT) y la
-[página de descarga y guía de montaje](http://srv.gundias.es/descargas/claude98/).*
+[página de descarga y guía de montaje](http://srv.gundias.es/descargas/claude98/?l=es).*
 
 What it adds to the original client:
 
