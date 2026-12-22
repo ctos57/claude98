@@ -10,6 +10,9 @@ Licencia: GNU GPL v3 o posterior (win98/LICENCIA.TXT).
 Basado en ClaudeWin9x de Ryan Deering (licencia MIT,
 app/cw9x/LICENSE-claudewin9x): https://github.com/ryandeering/claudewin9x
 Lleva cJSON (MIT) y wolfSSL 5.7.6 (GPL v2 o posterior).
+El tunel TLS se basa en el trabajo de Dialup.net para usar wolfSSL en
+Windows antiguo: http://www.dialup.net/wingpt/tls/
+Muchas gracias a Dialup.net (@DialupDotNet) por compartirlo.
 
 Carpetas
 - app/            Claude98.exe y el instalador SETUP.EXE (C, Win32).

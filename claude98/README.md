@@ -37,6 +37,14 @@ On Debian or Ubuntu, with `gcc-mingw-w64-i686` and `python3`:
 
 The results are `win98/Claude98.exe` and `win98/SETUP.EXE`.
 
+## Acknowledgements
+
+The TLS tunnel is based on Dialup.net's work on running wolfSSL on old
+Windows, described in
+[Modern TLS/SSL on 16-bit Windows](http://www.dialup.net/wingpt/tls/).
+Many thanks to Dialup.net ([@DialupDotNet](https://twitter.com/DialupDotNet))
+for sharing it.
+
 ## License
 
 Claude98 (this folder) is under the GNU GPL v3 or later: see [COPYING](COPYING).
