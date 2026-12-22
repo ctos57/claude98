@@ -1,128 +1,79 @@
-# ClaudeWin9x
+# Claude98
 
-> This fork adds [Claude98](claude98/README.md), a graphical Windows 95/98 client with an installer and an encrypted (TLS) connection. Everything outside `claude98/` is the original project by [Ryan Deering](https://github.com/ryandeering/claudewin9x).
+**Claude Code on Windows 95 and 98, in a window.**
 
-Claude Code CLI access on Windows 95/98/2000/XP+ via a bridge server.
+![Claude98 on Windows 98: Claude looks through the computer for the Outlook 98 account settings](claude98/docs/screenshot.png)
 
-[![Build](https://github.com/ryandeering/claude-win9x/actions/workflows/build.yml/badge.svg)](https://github.com/ryandeering/claude-win9x/actions/workflows/build.yml)
-[![GitHub Release](https://img.shields.io/github/v/release/ryandeering/claude-win9x)](https://github.com/ryandeering/claude-win9x/releases/latest)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ryandeering)
+Claude98 is a graphical client for Claude Code that runs on Windows 95 and 98.
+You type in a window with menus, see formatted replies, drag files onto it, and
+Claude can look at and work with the files on the old computer. It talks to a
+small bridge server on a modern Linux machine, which runs Claude Code.
 
-**[Download latest release](https://github.com/ryandeering/claude-win9x/releases/latest)** | **[Read the blog post](https://ryandeering.ie/posts/claudewin9x/)**
+*Claude98 es un cliente gráfico de Claude Code para Windows 95/98. Descarga,
+instalación y guía de montaje en español:
+[srv.gundias.es/descargas/claude98](http://srv.gundias.es/descargas/claude98/).*
 
-<br>
+## Features
 
-> "Your scientists were so preoccupied with whether they could, they didn’t stop to think if they should.”
-> - Dr. Ian Malcolm, *Jurassic Park* (1993)
+- A windowed interface with formatted text, menus and file drag and drop,
+  in Spanish, English and French.
+- An installer and uninstaller (`SETUP.EXE`).
+- A built-in TLS 1.2/1.3 tunnel with client certificates, so the connection to
+  the server can cross the Internet encrypted even though Windows 98 cannot
+  speak modern TLS on its own.
+- A choice of model and of Claude account.
 
-<br>
+## Download
 
-![Claude Code running on Windows 95](misc/win95.jpg)
+The installer, the source code and a step-by-step guide to setting up the
+server are on the
+[download page](http://srv.gundias.es/descargas/claude98/). The page is in
+Spanish; Claude98 itself has its menus in Spanish, English and French.
 
-<video width="800" height="290" src="https://github.com/user-attachments/assets/776ec3cf-317b-4458-a58e-050e199ef1df"></video>
+## How it works
 
 ```
-┌─────────────────────┐  HTTP   ┌─────────────────────┐  stdio  ┌─────────────────────┐
-│   Windows 9x/NT     │  :5000  │       Server        │         │   Claude Code CLI   │
-│      Client         │◄───────►│     (.NET 10)       │◄───────►│                     │
-│       (C99)         │   TCP   │                     │         │                     │
-│                     │◄───────►│  :5001/:5002 files  │         │                     │
-└─────────────────────┘         └─────────────────────┘         └─────────────────────┘
+Windows 95/98                           Linux server
++--------------------+   Internet,     +---------+    +--------------------+
+| Claude98           |   TLS 1.2/1.3   |         |    | ClaudeWin9x bridge |
+| (+ its TLS tunnel) | --------------> | stunnel | -> | server (server/)   | -> Claude Code
++--------------------+                 +---------+    +--------------------+
 ```
 
-- Server spawns Claude Code CLI and communicates via JSON over stdio
-- Claude Code requests file/command operations via HTTP to the server
-- Server queues these operations for the client to poll and execute locally
-- All connections initiated by client
+On a local network Claude98 can also connect straight to the bridge, without
+TLS.
 
-## Prerequisites
+## This repository
 
-**Server:** [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code)
+| Folder | What it is |
+| --- | --- |
+| [`claude98/`](claude98/) | Claude98: the Windows 95/98 client, its installer and TLS tunnel. [Build instructions](claude98/README.md). |
+| [`server/`](server/) | The ClaudeWin9x bridge server by Ryan Deering, unchanged. Claude98 uses it as it is. |
+| [`client/`](client/) | The original ClaudeWin9x console client by Ryan Deering. |
 
-**Client:** Win95 needs Winsock 2 + MSVCRT (get Internet Explorer 5, Winsock 2 update), beyond that shouldn't need any dependency to run the executable but will need TCP/IP networking set up.
+The original ClaudeWin9x documentation, for the bridge server and the console
+client, is in [README-ClaudeWin9x.md](README-ClaudeWin9x.md).
 
-## Quick Start
+## Credits
 
-1. **Server:** Run `ClaudeWin9x-Server.exe` (with optional `server.ini`)
-2. **Client:** Copy `ClaudeWin9x-Client.exe` and `client.ini` to Win9x/NT, then:
-   ```
-   C:\> ClaudeWin9x-Client.exe
-   > /connect C:\MYPROJECT
-   ```
+- **[ClaudeWin9x](https://github.com/ryandeering/claudewin9x) by Ryan Deering**
+  is the base of Claude98: the bridge server, the protocol and the original
+  client that Claude98 grew from
+  ([blog post](https://ryandeering.ie/posts/claudewin9x/)). If you would like
+  to support his work, he has a [Ko-fi page](https://ko-fi.com/ryandeering).
+- **[Dialup.net](http://www.dialup.net/)** ([@DialupDotNet](https://twitter.com/DialupDotNet)):
+  the TLS tunnel is based on their work on running wolfSSL on old Windows,
+  [Modern TLS/SSL on 16-bit Windows](http://www.dialup.net/wingpt/tls/).
+  Many thanks for sharing it.
+- [wolfSSL](https://www.wolfssl.com/) 5.7.6 and [cJSON](https://github.com/DaveGamble/cJSON).
 
-Open ports 5000-5002 between machines.
+Claude and Claude Code are made by Anthropic. Claude98 is not an Anthropic
+product.
 
-## Notes
+## License
 
-**Security:** All traffic is unencrypted as there is no HTTPS on Win9x (obviously!). Only use on trusted networks.
-
-Command output uses temp files because stdout pipe redirection doesn't work reliably on Windows 9x. As a result, **ClaudeWin9x is less effective than it is on NT-based systems**. It is what it is.
-
-## Configuration
-
-### Client (`client.ini`)
-```ini
-[server]
-ip=192.168.1.100
-api_port=5000
-download_port=5001
-upload_port=5002
-skip_permissions=false
-```
-
-### Server (`server.ini`)
-```ini
-[server]
-api_port=5000
-download_port=5001
-upload_port=5002
-```
-
-Put these next to their respective executables.
-
-Environment variables (if Claude Code is in non-standard location):
-- `CLAUDE_CLI_PATH` - Claude CLI path
-- `CLAUDE_NODE_DIR` - Node directory
-
-## Commands
-
-| Command | Description |
-|--------|-------------|
-| `/connect [path]` | Start session |
-| `/disconnect` | End session |
-| `/server ip:port` | Set server address |
-| `/download <remote> <local>` | Download file |
-| `/upload <local> <remote>` | Upload file |
-| `/poll` | Check for output |
-| `/status` | Connection status |
-| `/log [on\|off\|view]` | Logging |
-| `/clear` | Clear screen |
-| `/help` | Help |
-| `/quit` | Exit |
-
-## Build
-
-### Client
-
-```bash
-cd client
-wmake
-```
-
-Builds a standalone executable targeting Win32, 386 and above. Minimum supported OS is Windows 95 OSR 2. Build using [Open Watcom V2](https://github.com/open-watcom/open-watcom-v2/releases/tag/Current-build).
-
-### Server
-
-```bash
-cd server/ClaudeWin9x
-dotnet run
-dotnet publish -r win-x64       # Or linux-x64, osx-arm64, etc
-```
-
-Published as a native AOT binary - there's no runtime required (woo!). Requires .NET 10 SDK and Visual Studio Build Tools (Desktop C++ workload) to build on Windows.
-
-## Third Party
-
-- [cJSON](https://github.com/DaveGamble/cJSON) - MIT
-- Special thanks to Romane for making the icons in theme with the old Windows style.
+Claude98 (`claude98/`) is under the GNU GPL v3 or later: see
+[claude98/COPYING](claude98/COPYING). It includes wolfSSL (GPL v2 or later) and
+parts under the MIT license: the code taken from ClaudeWin9x and cJSON.
+Everything outside `claude98/` is ClaudeWin9x by Ryan Deering, under its
+original [MIT license](LICENSE).
