@@ -1,0 +1,12 @@
+--- a/src/wolfio.c
++++ b/src/wolfio.c
+@@ -249,7 +249,8 @@
+     }
+
+ #if defined(_WIN32)
+-    strcpy_s(errstr, sizeof(errstr), "\tGeneral error: ");
++    strncpy(errstr, "\tGeneral error: ", sizeof(errstr) - 1);
++    errstr[sizeof(errstr) - 1] = '\0';
+     errstr_offset = strlen(errstr);
+     FormatMessageA(FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
+         NULL,

@@ -1,0 +1,72 @@
+Varias cuentas de Claude en un servidor de Claude98
+====================================================
+
+Claude98 (Sesión > Cuenta de Claude) puede elegir con qué cuenta de Claude
+trabaja cada sesión. En el servidor hace falta:
+
+1. Una carpeta de configuración de Claude Code por cuenta, todas con el
+   mismo prefijo: <HOME del puente>/cuenta-NOMBRE. NOMBRE: letras sin
+   acentos, números, - y _ (hasta 32). Cada cuenta se conecta una vez, como
+   el usuario que ejecuta el puente ClaudeWin9x-Server. Por ejemplo, si
+   el puente corre como "claude98" con HOME=/var/lib/claude98:
+
+     sudo -u claude98 env HOME=/var/lib/claude98 \
+       CLAUDE_CONFIG_DIR=/var/lib/claude98/cuenta-casa \
+       /var/lib/claude98/.local/bin/claude
+     (dentro: /login; al acabar, /exit)
+
+   Lo mismo con cuenta-trabajo, etc.
+
+2. El envoltorio claude98-cuenta en lugar de Claude Code. El puente arranca
+   lo que diga CLAUDE_CLI_PATH; se pone ahí claude98-cuenta y, en
+   CLAUDE98_CLI, el Claude Code de verdad:
+
+     sudo install -m 755 claude98-cuenta /usr/local/bin/claude98-cuenta
+
+   Con systemd (servicio claudewin9x):
+
+     sudo mkdir -p /etc/systemd/system/claudewin9x.service.d
+     sudo tee /etc/systemd/system/claudewin9x.service.d/cuentas.conf <<'EOF'
+     [Service]
+     Environment=CLAUDE_CLI_PATH=/usr/local/bin/claude98-cuenta
+     Environment=CLAUDE98_CLI=/var/lib/claude98/.local/bin/claude
+     EOF
+     sudo systemctl daemon-reload
+     sudo systemctl restart claudewin9x
+
+   Sin systemd: arrancar el puente con esas dos variables.
+   (instalar-cuentas.sh hace todo esto con el servicio claudewin9x.)
+
+   Opcional: CLAUDE98_CUENTAS cambia el prefijo de las carpetas (por
+   defecto $HOME/cuenta-).
+
+3. En cada Claude98: Sesión > Cuenta de Claude > Nombres de las cuentas,
+   y escribir los NOMBRE separados por comas (casa, trabajo). Después se
+   elige la cuenta en ese menú o con /cuenta NOMBRE.
+
+Cómo funciona
+-------------
+Claude98 añade " [cuenta:NOMBRE]" a la versión de Windows que manda al
+puente en /start. El puente la copia, sin tocarla, en el
+--append-system-prompt con el que arranca Claude Code. claude98-cuenta la
+busca ahí, la quita del texto y ejecuta Claude Code con
+CLAUDE_CONFIG_DIR=<prefijo>NOMBRE. Sin la marca (o con "La del servidor")
+se usa la cuenta de siempre ($HOME/.claude).
+
+- No hace falta tocar el puente ni darle permisos nuevos a nada: cada
+  sesión elige su cuenta al arrancar y Claude98 abre una sesión nueva al
+  cambiarla (Claude empieza de cero).
+- Si la carpeta de esa cuenta no existe o el nombre no vale, la sesión se
+  para y Claude98 enseña el error ("[ERR] Claude98: la cuenta ... no
+  existe en el servidor").
+- Si el servidor no tiene el envoltorio, la marca llega a Claude como parte
+  del texto de la versión de Windows y se usa la cuenta de siempre: elegir
+  cuenta no hace nada.
+- Cada cuenta tiene su propia cuota (por ejemplo, su límite de 5 horas).
+- Cualquiera que pueda conectarse al puente puede elegir cualquier cuenta
+  del servidor: el puente no distingue usuarios.
+
+Quitarlo
+--------
+     sudo rm /etc/systemd/system/claudewin9x.service.d/cuentas.conf
+     sudo systemctl daemon-reload && sudo systemctl restart claudewin9x

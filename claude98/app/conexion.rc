@@ -1,0 +1,33 @@
+/* conexion.rc - Cuadro de la conexión, compartido por Claude98 y SETUP */
+
+IDD_CONEXION DIALOG 0, 0, 280, 198
+STYLE DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Conexión con el servidor de Claude"
+FONT 8, "MS Sans Serif"
+BEGIN
+    GROUPBOX        "Cómo se conecta este PC", -1, 7, 7, 266, 42
+    AUTORADIOBUTTON "Por &Internet, con túnel cifrado (TLS y certificados)",
+                    IDC_MODO_TUNEL, 15, 19, 250, 10, WS_GROUP | WS_TABSTOP
+    AUTORADIOBUTTON "&Directo, en la red local (sin cifrar, como ClaudeWin9x)",
+                    IDC_MODO_DIRECTO, 15, 32, 250, 10
+    LTEXT           "&Servidor:", -1, 7, 58, 36, 8
+    EDITTEXT        IDC_SERVIDOR, 45, 56, 142, 12, ES_AUTOHSCROLL | WS_GROUP
+    LTEXT           "&Puerto:", -1, 195, 58, 28, 8
+    EDITTEXT        IDC_PUERTO, 225, 56, 48, 12, ES_NUMBER
+    LTEXT           "", IDC_AYUDA_PUERTO, 45, 71, 228, 16
+    GROUPBOX        "Certificados (te los da quien administra el servidor)",
+                    IDC_GRUPO_CERTS, 7, 90, 266, 80
+    LTEXT           "&CA del servidor:", IDC_TEXTO_CA, 14, 104, 72, 8
+    EDITTEXT        IDC_CA, 88, 102, 128, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "Examinar...", IDC_EXAMINAR_CA, 220, 101, 47, 14
+    LTEXT           "C&ertificado del PC:", IDC_TEXTO_CERT, 14, 121, 72, 8
+    EDITTEXT        IDC_CERT, 88, 119, 128, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "Examinar...", IDC_EXAMINAR_CERT, 220, 118, 47, 14
+    LTEXT           "C&lave del PC:", IDC_TEXTO_CLAVE, 14, 138, 72, 8
+    EDITTEXT        IDC_CLAVE, 88, 136, 128, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "Examinar...", IDC_EXAMINAR_CLAVE, 220, 135, 47, 14
+    LTEXT           "La clave (cliente.key) es la llave de acceso al servidor: no la compartas.",
+                    IDC_AVISO_CLAVE, 14, 154, 254, 10
+    DEFPUSHBUTTON   "Aceptar", IDOK, 165, 177, 52, 14, WS_GROUP
+    PUSHBUTTON      "Cancelar", IDCANCEL, 221, 177, 52, 14
+END

@@ -1,0 +1,83 @@
+/* claude98.rc - Recursos de Claude98.exe */
+#include <windows.h>
+#include "recursos.h"
+
+IDI_CLAUDE98 ICON "claude98.ico"
+
+#include "conexion.rc"
+
+IDD_PERMISO DIALOG 0, 0, 300, 172
+STYLE DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | DS_SETFOREGROUND
+CAPTION "Claude98 - Permiso"
+FONT 8, "MS Sans Serif"
+BEGIN
+    ICON            "", IDC_PERMISO_ICONO, 8, 8, 20, 20
+    LTEXT           "", IDC_PERMISO_TEXTO, 38, 10, 254, 18
+    EDITTEXT        IDC_PERMISO_ENTRADA, 38, 30, 254, 104,
+                    ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
+    LTEXT           "¿Se lo permites?", -1, 38, 140, 120, 8
+    PUSHBUTTON      "&Sí", IDYES, 38, 152, 56, 14
+    DEFPUSHBUTTON   "&No", IDNO, 100, 152, 56, 14
+    PUSHBUTTON      "Sí a &todo (sin preguntar más)", IDC_SI_A_TODO, 172, 152, 120, 14
+END
+
+IDD_2FA DIALOG 0, 0, 236, 96
+STYLE DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU | DS_SETFOREGROUND
+CAPTION "Claude98 - Código del móvil"
+FONT 8, "MS Sans Serif"
+BEGIN
+    ICON            "", IDC_2FA_ICONO, 8, 8, 20, 20
+    LTEXT           "El servidor pide confirmar que eres tú. Abre la app de autenticación del móvil y escribe el código de 6 cifras de Claude98.", -1, 38, 8, 190, 34
+    LTEXT           "&Código:", -1, 38, 50, 40, 8
+    EDITTEXT        IDC_2FA_CODIGO, 80, 48, 50, 13, ES_NUMBER
+    LTEXT           "Este PC queda autorizado 7 días.", -1, 38, 66, 190, 8
+    DEFPUSHBUTTON   "Aceptar", IDOK, 122, 78, 52, 14
+    PUSHBUTTON      "Cancelar", IDCANCEL, 178, 78, 52, 14
+END
+
+IDD_ORDEN DIALOG 0, 0, 260, 74
+STYLE DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Orden de Claude Code"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "Elige una orden o escríbela (por ejemplo /effort high):", -1, 8, 8, 244, 8
+    COMBOBOX        IDC_ORDEN, 8, 20, 244, 120, CBS_DROPDOWN | CBS_AUTOHSCROLL | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Las que usan el modelo (/compact, /init...) gastan cuota.", -1, 8, 38, 244, 8
+    DEFPUSHBUTTON   "Enviar", IDOK, 144, 54, 52, 14
+    PUSHBUTTON      "Cancelar", IDCANCEL, 200, 54, 52, 14
+END
+
+IDD_CUENTAS DIALOG 0, 0, 260, 122
+STYLE DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Cuenta de Claude"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "Si el servidor tiene varias cuentas de Claude preparadas (ver LEEME.TXT), escribe sus nombres separados por comas, por ejemplo: casa, trabajo", -1, 8, 8, 244, 26
+    EDITTEXT        IDC_CUENTAS, 8, 36, 244, 13, ES_AUTOHSCROLL
+    LTEXT           "Son los nombres que se pusieron en el servidor (carpetas cuenta-NOMBRE), no correos. Solo letras sin acentos, números, - y _. Después se elige en Sesión > Cuenta de Claude.", -1, 8, 56, 244, 34
+    DEFPUSHBUTTON   "Aceptar", IDOK, 144, 100, 52, 14
+    PUSHBUTTON      "Cancelar", IDCANCEL, 200, 100, 52, 14
+END
+
+1 VERSIONINFO
+FILEVERSION 1, 2, 1, 0
+PRODUCTVERSION 1, 2, 1, 0
+FILEOS VOS__WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "0C0A04E4"
+        BEGIN
+            VALUE "FileDescription", "Claude98 - Claude Code para Windows 98"
+            VALUE "FileVersion", "1.2.2"
+            VALUE "ProductName", "Claude98"
+            VALUE "ProductVersion", "1.2.2"
+            VALUE "Comments", "Basado en ClaudeWin9x de Ryan Deering (MIT)"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0C0A, 1252
+    END
+END

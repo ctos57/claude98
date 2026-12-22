@@ -1,0 +1,44 @@
+diff --git a/wolfssl/wolfio.h b/wolfssl/wolfio.h
+index 4d1145b..fa555bb 100644
+--- a/wolfssl/wolfio.h
++++ b/wolfssl/wolfio.h
+@@ -835,6 +835,39 @@ WOLFSSL_API void wolfSSL_SetIOWriteFlags(WOLFSSL* ssl, int flags);
+ 
+ 
+ 
++#if defined(USE_WINDOWS_API) && defined(WOLFSSL_WIN9X_NO_MODERN_WS2)
++    /* InetPton()/InetNtop() son API de Vista+ (ws2_32.dll de Windows 9x no
++     * las exporta) -- solo se usan en la práctica desde
++     * wolfSSL_a2i_IPADDRESS() (src/ssl.c), que este cliente nunca llama,
++     * pero el propio enlazado del DLL fallaría en Win9x si el import
++     * table las mencionase, aunque la función nunca se ejecute. IPv4 se
++     * resuelve con inet_addr()/inet_ntoa(), disponibles desde Winsock 1.1
++     * (sí existen en Win9x real). IPv6 no tiene pila en Win9x, así que
++     * simplemente falla -- ninguna ruta de este cliente lo necesita. */
++    static WC_INLINE const char* wolfssl_win9x_inet_ntop(int af, const void* src,
++                                                    char* dst, size_t size)
++    {
++        unsigned long addr;
++        const char* s;
++        if (af != AF_INET) return NULL;
++        XMEMCPY(&addr, src, sizeof(addr));
++        s = inet_ntoa(*(struct in_addr*)&addr);
++        if (s == NULL || XSTRLEN(s) >= size) return NULL;
++        XSTRNCPY(dst, s, size);
++        return dst;
++    }
++    static WC_INLINE int wolfssl_win9x_inet_pton(int af, const char* src, void* dst)
++    {
++        unsigned long addr;
++        if (af != AF_INET) return -1;
++        addr = inet_addr(src);
++        if (addr == INADDR_NONE) return 0;
++        XMEMCPY(dst, &addr, sizeof(addr));
++        return 1;
++    }
++    #define XINET_NTOP(a,b,c,d) wolfssl_win9x_inet_ntop((a),(b),(c),(d))
++    #define XINET_PTON(a,b,c)   wolfssl_win9x_inet_pton((a),(b),(c))
++#endif
+ #ifndef XINET_NTOP
+     #define XINET_NTOP(a,b,c,d) inet_ntop((a),(b),(c),(d))
+     #ifdef USE_WINDOWS_API /* Windows-friendly definition */

@@ -1,0 +1,52 @@
+#!/bin/bash
+# claude98-cuenta - elige la cuenta de Claude Code para cada sesión de Claude98
+#
+# El puente ClaudeWin9x arranca Claude Code con el programa que diga
+# CLAUDE_CLI_PATH. Si se pone este fichero en su lugar, cada sesión puede usar
+# una cuenta distinta: Claude98 añade " [cuenta:NOMBRE]" a la versión de
+# Windows que manda en /start, el puente la copia en el --append-system-prompt,
+# y aquí se recoge, se quita del texto y se arranca Claude Code con
+#   CLAUDE_CONFIG_DIR=<CLAUDE98_CUENTAS>NOMBRE   (por defecto $HOME/cuenta-NOMBRE)
+# Sin la marca se usa la cuenta de siempre ($HOME/.claude).
+#
+# Cada cuenta se conecta una vez, como el usuario del puente:
+#   sudo -u claude98 env HOME=/var/lib/claude98 \
+#     CLAUDE_CONFIG_DIR=/var/lib/claude98/cuenta-NOMBRE /var/lib/claude98/.local/bin/claude
+#   (dentro: /login, y /exit al acabar)
+#
+# Variables (opcionales):
+#   CLAUDE98_CLI       Claude Code de verdad   (por defecto $HOME/.local/bin/claude)
+#   CLAUDE98_CUENTAS   prefijo de las carpetas (por defecto $HOME/cuenta-)
+#
+# Licencia: GNU GPL v3 o posterior (parte de Claude98).
+
+CLI=${CLAUDE98_CLI:-$HOME/.local/bin/claude}
+PREFIJO=${CLAUDE98_CUENTAS:-$HOME/cuenta-}
+
+cuenta=
+for a in "$@"; do
+    if [[ $a =~ \[cuenta:([^]]*)\] ]]; then
+        cuenta=${BASH_REMATCH[1]}
+        break
+    fi
+done
+
+if [[ -n $cuenta ]]; then
+    if [[ ! $cuenta =~ ^[A-Za-z0-9_-]{1,32}$ ]]; then
+        echo "Claude98: nombre de cuenta no válido (solo letras, números, - y _)" >&2
+        exit 1
+    fi
+    dir=$PREFIJO$cuenta
+    if [[ ! -d $dir ]]; then
+        echo "Claude98: la cuenta \"$cuenta\" no existe en el servidor (falta $dir)" >&2
+        exit 1
+    fi
+    export CLAUDE_CONFIG_DIR=$dir
+    args=()
+    for a in "$@"; do
+        args+=("${a//" [cuenta:$cuenta]"/}")
+    done
+    set -- "${args[@]}"
+fi
+
+exec "$CLI" "$@"

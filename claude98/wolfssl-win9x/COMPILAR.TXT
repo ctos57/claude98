@@ -1,0 +1,60 @@
+pimssl.dll: wolfSSL 5.7.6 para Windows 95/98
+=============================================
+
+pimssl.dll es wolfSSL 5.7.6 (https://github.com/wolfssl/wolfssl, licencia
+GNU GPL v2 o posterior) compilado para que cargue en Windows 95/98, con dos
+parches pequenos y una fuente de aleatoriedad propia (pim-win9x-rand.c).
+
+Ficheros de esta carpeta
+- wolfio-win9x-inetpton.patch: no usar inet_pton (no existe en Win9x).
+- wolfio-win9x-no-strcpy_s.patch: no usar strcpy_s (no existe en el
+  msvcrt.dll de Win9x).
+- pim-win9x-rand.c / .h: semilla aleatoria. Mezcla GetTickCount,
+  QueryPerformanceCounter, el contador del procesador y otros datos con
+  SHA-256 y, si el sistema tiene CryptoAPI (ADVAPI32, viene con Internet
+  Explorer 5 o posterior), anade 16 bytes de CryptGenRandom. CryptoAPI se
+  carga en tiempo de ejecucion: la DLL carga aunque no este. Sin CryptoAPI
+  la semilla es mas debil; Claude98 avisa al conectar.
+- openssl-alias-exports.def: exporta tambien los nombres de OpenSSL.
+
+Como compilarla (Debian/Ubuntu: gcc-mingw-w64-i686, git, autoconf,
+automake, libtool)
+
+  git clone --depth 1 --branch v5.7.6-stable https://github.com/wolfSSL/wolfssl.git
+  cd wolfssl
+  patch -p1 < ../wolfio-win9x-inetpton.patch
+  patch -p1 < ../wolfio-win9x-no-strcpy_s.patch
+  ./autogen.sh
+  R=$(cd .. && pwd)
+  CC=i686-w64-mingw32-gcc \
+  CFLAGS="-D_WIN32_WINNT=0x0400 -DWINVER=0x0400 -DWOLFSSL_WIN9X_NO_MODERN_WS2 \
+    -DCUSTOM_RAND_TYPE=word32 -DCUSTOM_RAND_GENERATE=pim_win9x_rand_gen \
+    -DCUSTOM_RAND_GENERATE_BLOCK=pim_win9x_rand_gen_block \
+    -include $R/pim-win9x-rand.h -static-libgcc" \
+  LDFLAGS="-Wl,--major-subsystem-version,4 -Wl,--minor-subsystem-version,0 \
+    -Wl,--major-os-version,4 -Wl,--minor-os-version,0 -static-libgcc" \
+  ./configure --host=i686-w64-mingw32 --build=x86_64-pc-linux-gnu \
+    --enable-static=no --enable-shared=yes \
+    --enable-opensslextra --enable-opensslall \
+    --enable-des3 --enable-pkcs12 --enable-certgen --enable-keygen \
+    --enable-tls13 --disable-hashdrbg --disable-examples --disable-sys-ca-certs
+  grep HAVE_HASHDRBG wolfssl/options.h    # no debe salir nada
+  make -j"$(nproc)"
+  # El enlace final de make falla (le faltan las funciones de
+  # pim-win9x-rand.c): es lo esperado. Basta con que no haya ningun
+  # "error:" antes. El enlace se hace a mano:
+  i686-w64-mingw32-gcc -c -O2 -static-libgcc -DHAVE_CONFIG_H -DBUILDING_WOLFSSL \
+    -D_WIN32_WINNT=0x0400 -DWINVER=0x0400 -DWOLFSSL_WIN9X_NO_MODERN_WS2 \
+    -DCUSTOM_RAND_TYPE=word32 -DCUSTOM_RAND_GENERATE=pim_win9x_rand_gen \
+    -DCUSTOM_RAND_GENERATE_BLOCK=pim_win9x_rand_gen_block \
+    -include $R/pim-win9x-rand.h -I. -Iwolfssl \
+    -o pim-win9x-rand.o $R/pim-win9x-rand.c
+  i686-w64-mingw32-gcc -shared -static-libgcc \
+    -Wl,--major-subsystem-version,4 -Wl,--minor-subsystem-version,0 \
+    -Wl,--major-os-version,4 -Wl,--minor-os-version,0 \
+    -o pimssl.dll src/.libs/*.o wolfcrypt/src/.libs/*.o pim-win9x-rand.o \
+    $R/openssl-alias-exports.def -lws2_32 -lpthread -lm -ladvapi32
+
+Comprobar que solo importa KERNEL32, msvcrt, USER32 y WS2_32 (ADVAPI32 no: CryptoAPI
+se carga en tiempo de ejecucion), subsistema 4.0:
+  objdump -p pimssl.dll | grep -i 'subsystem\|DLL Name'

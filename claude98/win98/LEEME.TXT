@@ -1,0 +1,73 @@
+Claude98 1.2.2 - Claude Code en Windows 98
+==========================================
+
+Claude trabaja en un servidor (por ejemplo una Raspberry Pi con
+ClaudeWin9x-Server) y, con tu permiso, lee, escribe y ejecuta en este PC.
+Autor de Claude98: http://www.gundias.es/~carlos/
+
+Instalar
+--------
+1. Si te han dado certificados (ca.pem, cliente.pem y cliente.key), ponlos
+   en la misma carpeta que SETUP.EXE. Si ya tenias Claude98 en C:\CLAUDE98,
+   el instalador coge de alli el servidor y los certificados.
+2. Comprueba que la fecha y la hora de Windows son correctas (si no, los
+   certificados no valen).
+3. Abre SETUP.EXE. Propone instalar en Archivos de programa\Claude98.
+   En "Servidor de Claude" pulsa Configurar... y elige:
+     - Por Internet, con tunel cifrado: nombre del servidor, puerto (443) y
+       los tres certificados. cliente.key es la llave de acceso: no la
+       compartas.
+     - Directo, en la red local: IP del PC con ClaudeWin9x-Server y su
+       primer puerto (5000; usa tambien 5001 y 5002). Sin cifrar.
+4. Pulsa Instalar. Crea Inicio > Programas > Claude98 (Claude98, Leeme y
+   Desinstalar), Enviar a > Claude98 y, si quieres, un icono en el
+   escritorio.
+
+Usarlo
+------
+- Abre Claude98. Se conecta solo; abajo pone "Conectado".
+- Escribe abajo y pulsa Intro. Para trabajar en una carpeta, diselo a
+  Claude: "trabaja en C:\MIPROYECTO".
+- Ficheros para Claude: arrastralos a la ventana (o al icono de Claude98, o
+  clic derecho > Enviar a > Claude98, o Ficheros > Adjuntar). Los de texto
+  los lee Claude directamente de este PC; las imagenes, los PDF y los
+  ficheros grandes se suben antes al servidor.
+- Cuando Claude quiera escribir o ejecutar algo, sale un cuadro con lo que
+  va a hacer: Si, No (marcado por defecto) o Si a todo.
+- Boton "Permitir todo" (o menu Sesion): Claude deja de preguntar hasta que
+  lo quites o cierres Claude98. Cada vez que abres Claude98 empieza quitado.
+- Mientras Claude piensa o trabaja, se mueve el reloj de arena junto a
+  Enviar y abajo a la derecha lo pone.
+- Menu Claude: cambiar de modelo (Opus, Sonnet, Haiku...) y activar el
+  advisor. Tambien se pueden escribir las ordenes de Claude Code: /model,
+  /advisor, /compact, /clear...
+- Menu Sesion > Configuracion: cambiar de servidor o de certificados.
+- Menu Sesion > Cuenta de Claude: elegir con que cuenta de Claude trabajar,
+  si el servidor tiene varias (ver abajo). Tambien /cuenta NOMBRE.
+- Menu Ayuda > Idioma: espanol, ingles o frances.
+- Al cerrar la ventana se cierra la sesion en el servidor.
+
+Varias cuentas de Claude
+------------------------
+El servidor puede tener varias cuentas de Claude preparadas (por ejemplo
+una del trabajo y otra personal), cada una con un nombre corto. Pon esos
+nombres en Sesion > Cuenta de Claude > Nombres de las cuentas, separados
+por comas, y elige la cuenta en el mismo menu. Al cambiar se cierra la
+sesion y se abre otra con la cuenta nueva: Claude empieza de cero.
+"La del servidor" usa la cuenta que tenga el servidor por defecto.
+Como preparar el servidor: claude98-cuenta y LEEME-cuentas.txt, junto al
+codigo fuente de Claude98.
+
+Si algo falla
+-------------
+- Toda la conversacion queda en claude98.log, en la carpeta de Claude98.
+- Menu Sesion > Probar el tunel. Para mas detalle, pon detalle=1 en
+  tunel98.ini y mira tunel98.log.
+
+Desinstalar
+-----------
+Inicio > Programas > Claude98 > Desinstalar Claude98 (o Panel de control >
+Agregar o quitar programas). Pregunta si borrar tambien la configuracion y
+los certificados.
+
+Basado en ClaudeWin9x de Ryan Deering (licencia MIT). TLS con wolfSSL.

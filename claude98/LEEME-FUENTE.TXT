@@ -1,0 +1,36 @@
+Claude98 1.2.2 - codigo fuente
+==============================
+
+Claude98 es un programa para Windows 95/98 que deja usar Claude Code desde
+un PC antiguo: Claude trabaja en un servidor Linux y lee, escribe y ejecuta
+en el PC con Windows 98.
+
+Autor de Claude98: http://www.gundias.es/~carlos/
+Licencia: GNU GPL v3 o posterior (win98/LICENCIA.TXT).
+Basado en ClaudeWin9x de Ryan Deering (licencia MIT,
+app/cw9x/LICENSE-claudewin9x): https://github.com/ryandeering/claudewin9x
+Lleva cJSON (MIT) y wolfSSL 5.7.6 (GPL v2 o posterior).
+
+Carpetas
+- app/            Claude98.exe y el instalador SETUP.EXE (C, Win32).
+  app/cw9x/       el cliente de ClaudeWin9x, adaptado.
+- src/            tunel98.c: el tunel TLS (tambien va dentro de Claude98).
+- wolfssl-win9x/  como compilar pimssl.dll (wolfSSL para Win9x).
+- herramientas/   icono.py (dibuja los iconos), traducciones.py y
+                  generar_idioma.py (textos en/fr), imports.py (comprueba
+                  que un .exe solo usa funciones de Windows 98),
+                  puente_falso.py (servidor de pruebas sin Claude).
+- win98/          LEEME, licencia.
+- servidor/       claude98-cuenta: para elegir entre varias cuentas de
+                  Claude en el servidor (LEEME-cuentas.txt).
+
+Compilar (Debian/Ubuntu: gcc-mingw-w64-i686, binutils-mingw-w64-i686,
+python3)
+  1. Compile pimssl.dll (wolfssl-win9x/COMPILAR.TXT) y dejela en win98/.
+  2. Desde esta carpeta:  sh app/compilar.sh  y luego
+     sh app/compilar-instalador.sh
+     Salen win98/Claude98.exe y win98/SETUP.EXE.
+  3. Opcional: python3 herramientas/imports.py win98/Claude98.exe <carpeta
+     con las DLL de un Windows 98>  dice si falta alguna funcion.
+
+Como montar el servidor: vea la guia en la pagina de descarga.

@@ -1,0 +1,58 @@
+/* instalar.rc - Recursos de SETUP.EXE */
+#include <windows.h>
+#include "recursos.h"
+
+IDI_CLAUDE98 ICON "instalar.ico"
+
+#include "conexion.rc"
+
+IDD_BIENVENIDA DIALOG 0, 0, 280, 196
+STYLE DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
+CAPTION "Instalar Claude98 1.2.2"
+FONT 8, "MS Sans Serif"
+BEGIN
+    ICON            IDI_CLAUDE98, -1, 10, 10, 20, 20
+    LTEXT           "Claude98 lleva Claude Code a Windows 98: Claude trabaja en un servidor y, con tu permiso, lee, escribe y ejecuta en este PC.",
+                    IDC_TEXTO_BIENVENIDA, 42, 10, 230, 26
+    GROUPBOX        "Dónde instalarlo", -1, 7, 42, 266, 34
+    EDITTEXT        IDC_CARPETA, 15, 55, 196, 13, ES_AUTOHSCROLL
+    PUSHBUTTON      "Examinar...", IDC_EXAMINAR_CARPETA, 216, 54, 50, 14
+    GROUPBOX        "Servidor de Claude", -1, 7, 82, 266, 46
+    LTEXT           "", IDC_RESUMEN_CONEXION, 15, 95, 190, 26
+    PUSHBUTTON      "&Configurar...", IDC_CONEXION, 216, 94, 50, 14
+    AUTOCHECKBOX    "Poner un icono en el &escritorio", IDC_ESCRITORIO, 15, 136, 200, 10
+    AUTOCHECKBOX    "&Abrir Claude98 al terminar", IDC_ABRIR_AL_TERMINAR, 15, 150, 200, 10
+    LTEXT           "También: Inicio > Programas > Claude98 y Enviar a > Claude98.", -1, 15, 164, 258, 8
+    LTEXT           "Software libre, licencia GNU GPL v3 (LICENCIA.TXT).", -1, 15, 179, 145, 16
+    DEFPUSHBUTTON   "&Instalar", IDOK, 165, 176, 52, 14
+    PUSHBUTTON      "Cancelar", IDCANCEL, 221, 176, 52, 14
+END
+
+RC_CLAUDE98_EXE RCDATA "Claude98.exe"
+RC_PIMSSL_DLL RCDATA "pimssl.dll"
+RC_LEEME_TXT RCDATA "LEEME.TXT"
+RC_README_TXT RCDATA "README.TXT"
+RC_LISEZMOI_TXT RCDATA "LISEZMOI.TXT"
+RC_LICENCIA_TXT RCDATA "LICENCIA.TXT"
+
+1 VERSIONINFO
+FILEVERSION 1, 2, 1, 0
+PRODUCTVERSION 1, 2, 1, 0
+FILEOS VOS__WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "0C0A04E4"
+        BEGIN
+            VALUE "FileDescription", "Instalador de Claude98"
+            VALUE "FileVersion", "1.2.2"
+            VALUE "ProductName", "Claude98"
+            VALUE "ProductVersion", "1.2.2"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0C0A, 1252
+    END
+END

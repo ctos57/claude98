@@ -1,5 +1,7 @@
 # ClaudeWin9x
 
+> This fork adds [Claude98](claude98/README.md), a graphical Windows 95/98 client with an installer and an encrypted (TLS) connection. Everything outside `claude98/` is the original project by [Ryan Deering](https://github.com/ryandeering/claudewin9x).
+
 Claude Code CLI access on Windows 95/98/2000/XP+ via a bridge server.
 
 [![Build](https://github.com/ryandeering/claude-win9x/actions/workflows/build.yml/badge.svg)](https://github.com/ryandeering/claude-win9x/actions/workflows/build.yml)
