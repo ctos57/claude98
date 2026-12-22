@@ -2,6 +2,8 @@
 
 **Claude Code on Windows 95 and 98, in a window.**
 
+[![Support Claude98 on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/carlosad)
+
 ![Claude98 on Windows 98: Claude looks through the computer for the Outlook 98 account settings](claude98/docs/screenshot.png)
 
 Claude98 is a graphical client for Claude Code that runs on Windows 95 and 98.
@@ -56,6 +58,11 @@ TLS.
 
 The original ClaudeWin9x documentation, for the bridge server and the console
 client, is in [README-ClaudeWin9x.md](README-ClaudeWin9x.md).
+
+## Support
+
+If Claude98 is useful to you, you can buy its author a coffee on
+[Ko-fi](https://ko-fi.com/carlosad).
 
 ## Credits
 
